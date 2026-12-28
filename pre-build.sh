@@ -371,7 +371,45 @@ else:
 PY
 done < <(find "$SRC/user" -type f -name 'zapret.sh')
 
-# 15. Syntax-check patched shell scripts (skip wg-json.sh which has #!/bin/bash)
+# 15. Branding: add Amu (Gaissxawd) credit to WebUI footer and SSH login banner
+python3 - "$SRC" <<'PY'
+import pathlib, re
+
+src = pathlib.Path(__import__('sys').argv[1])
+patched_web = 0
+for fp in (src / 'user' / 'www').rglob('*'):
+    if not fp.is_file() or fp.suffix not in ('.js', '.asp', '.htm', '.html'):
+        continue
+    try:
+        txt = fp.read_text(encoding='utf-8', errors='replace')
+    except Exception:
+        continue
+    if 'Hadzhioglu' in txt and 'Gaissxawd' not in txt:
+        new_txt = re.sub(
+            r'(<a[^>]*>Hadzhioglu</a>)',
+            r'\1 | Build by Amu (Gaissxawd)',
+            txt,
+        )
+        if new_txt == txt:
+            new_txt = txt.replace('Hadzhioglu', 'Hadzhioglu | Build by Amu (Gaissxawd)')
+        if new_txt != txt:
+            fp.write_text(new_txt, encoding='utf-8')
+            print(f'[PATCH OK]   {fp} (added Amu (Gaissxawd) to footer)')
+            patched_web += 1
+if not patched_web:
+    print('[PATCH SKIP] WebUI footer (Hadzhioglu anchor not found)')
+
+# SSH/console banner via dev_init.sh -> /etc/motd (tmpfs)
+for dev_init in (src / 'user').rglob('dev_init.sh'):
+    t = dev_init.read_text(encoding='utf-8', errors='replace')
+    if 'Gaissxawd' not in t and 'mtd_storage.sh fill' in t:
+        banner = 'echo "Padavan EC220-G5 V2 (hardened build by Amu / Gaissxawd)" > /etc/motd\n'
+        t = t.replace('mtd_storage.sh fill', 'mtd_storage.sh fill\n' + banner, 1)
+        dev_init.write_text(t, encoding='utf-8')
+        print(f'[PATCH OK]   {dev_init} (added SSH/console MOTD)')
+PY
+
+# 16. Syntax-check patched shell scripts (skip wg-json.sh which has #!/bin/bash)
 echo "=== Checking syntax of patched shell scripts ==="
 for name in wgc.sh wgs.sh sshd.sh stubby_proxy.sh dev_init.sh zapret.sh; do
   while IFS= read -r f; do
