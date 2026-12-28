@@ -5,6 +5,7 @@
 [![Platform](https://img.shields.io/badge/SoC-MT7620%20%7C%20MT7612E-blue)](#целевое-устройство)
 [![License](https://img.shields.io/badge/license-GPL--2.0-green)](#благодарности-и-лицензия)
 [![Maintainer](https://img.shields.io/badge/build%20by-Amu%20%28Gaissxawd%29-purple)](#благодарности-и-лицензия)
+[![EN](https://img.shields.io/badge/lang-EN-lightgrey)](README.en.md)
 
 Облегчённая и укреплённая сборка прошивки **Padavan-NG** для роутера **TP-Link EC220-G5 V2** с автоматическим применением патчей безопасности и исправлением ошибок исходного кода перед компиляцией в GitHub Actions.
 
