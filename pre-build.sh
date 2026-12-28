@@ -134,9 +134,9 @@ if old_sscanf in s:
 else:
     print('[PATCH SKIP] httpd.c (sscanf)')
 
-# 3e. Add basic HTTP security headers in send_headers
+# 3e. Add basic HTTP security headers in send_headers (SAMEORIGIN required for Padavan internal iframes!)
 old_hdr = 'fprintf( conn_fp, "Connection: close\\r\\n" );'
-new_hdr = '''fprintf( conn_fp, "X-Frame-Options: DENY\\r\\n" );
+new_hdr = '''fprintf( conn_fp, "X-Frame-Options: SAMEORIGIN\\r\\n" );
 \tfprintf( conn_fp, "X-Content-Type-Options: nosniff\\r\\n" );
 \tfprintf( conn_fp, "Referrer-Policy: no-referrer\\r\\n" );
 \tfprintf( conn_fp, "Connection: close\\r\\n" );'''
