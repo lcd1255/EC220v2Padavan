@@ -120,9 +120,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: release-${{ env.BUILD_TIMESTAMP }}
-          name: Padavan TP-Link EC220-G5 V2 (Patched, ${{ env.BUILD_TIMESTAMP }})
+          name: Padavan TP-Link EC220-G5 V2 by Amu (Gaissxawd) (${{ env.BUILD_TIMESTAMP }})
           body: |
-            Сборка `TL_EC220_G5-V2` с исправлениями из аудита безопасности (`pre-build.sh`).
+            Сборка `TL_EC220_G5-V2` от **Amu (Gaissxawd)** с исправлениями из аудита безопасности (`pre-build.sh`).
             Проверьте контрольные суммы из `SHA256SUMS.txt` перед прошивкой.
             Обновление через веб-интерфейс: **только по кабелю LAN**, файл `.bin` (не `tp_recovery.bin`!).
           files: |
