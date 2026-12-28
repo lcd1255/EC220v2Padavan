@@ -1,0 +1,21 @@
+# Reproducible pin matching the audited build (3.4.3.9L-102_5d69a44, 2026-01-16).
+# To build a newer upstream version, replace PADAVAN_COMMIT with the desired commit SHA.
+PADAVAN_REPO="https://gitlab.com/hadzhioglu/padavan-ng.git"
+PADAVAN_BRANCH="master"
+PADAVAN_COMMIT="5d69a44"
+PADAVAN_TOOLCHAIN_URL="https://gitlab.com/api/v4/projects/hadzhioglu%2Fpadavan-ng/packages/generic/toolchain/latest/toolchain.tzst"
+
+# Optional: set SHA256 of toolchain.tzst to enforce strict supply-chain verification
+# PADAVAN_TOOLCHAIN_SHA256=""
+
+PADAVAN_THEMES_REPO="https://gitlab.com/hadzhioglu/padavan-themes-lite.git"
+PADAVAN_THEMES_BRANCH="main"
+
+PADAVAN_THEMES=(
+#  blue
+#  blue2
+#  grey
+#  grey2
+#  white
+#  yellow
+)
